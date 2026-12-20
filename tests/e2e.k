@@ -21,5 +21,12 @@ fn main() {
     // 03: idempotent part overwrite updates total_bytes cleanly
     assert(transfer_multipart::upload_part(up, 2, 200, 0x333).ok);
     assert(up.uploaded_parts == 2 && up.total_bytes == 712);
+    // diagnostic coverage
+    assert(transfer_multipart::multipart_diagnostic(0) == "ok");
+    assert(transfer_multipart::multipart_diagnostic(1) == "invalid_part_number");
+    assert(transfer_multipart::multipart_diagnostic(2) == "part_below_minimum_size");
+    assert(transfer_multipart::multipart_diagnostic(3) == "missing_part_etag");
+    assert(transfer_multipart::multipart_diagnostic(99) == "unknown_multipart_error");
+    assert(transfer_multipart::multipart_diagnostic(-1) == "unknown_multipart_error");
     print("E2E OK");
 }

@@ -1,6 +1,6 @@
 package {
     name = "transfer_multipart"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0512 K 多段对象上传 (网络服务 / 文件传输)"
