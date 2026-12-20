@@ -1,6 +1,6 @@
 namespace transfer_multipart;
 import std;
-import .internal.core;
+import .internal.transfer_multipart_core;
 
 struct MultipartUpload {
     total_parts:    i64      = 1,
@@ -59,6 +59,6 @@ fn upload_part(
     st.sizes[idx] = part_bytes;
     st.etags[idx] = etag;
     st.total_bytes += part_bytes;
-    let ready = core::all_present(st.present, st.total_parts);
+    let ready = transfer_multipart_core::all_present(st.present, st.total_parts);
     return PartResult { ok: true, rc: 0, uploaded_parts: st.uploaded_parts, ready_to_complete: ready };
 }
