@@ -1,0 +1,8 @@
+{
+  "scope": "对象存储多段上传状态机：按段号 1..16 管理分片、校验非末段最小尺寸、非零 ETag 及所有分段齐备后方允许完成。",
+  "domain": "段号范围、非末段最小分片边界、ETag 缺失与齐备完成校验组合。",
+  "mutant": [
+    "!is_final && part_bytes < st.min_part_bytes",
+    "!is_final && part_bytes <= st.min_part_bytes"
+  ]
+}
