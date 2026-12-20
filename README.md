@@ -1,6 +1,6 @@
 # k-transfer-multipart
 
-K0512 · 多段对象上传 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0512 · 多段对象上传 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 对象存储多段上传状态机：按段号 1..16 管理分片、校验非末段最小尺寸、非零 ETag 及所有分段齐备后方允许完成。
 
@@ -11,7 +11,7 @@ K0512 · 多段对象上传 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_multipart;`：
 
 ```sh
-k add kense-labs/k-transfer-multipart --version "^0.1.0"
+k add kense-labs/k-transfer-multipart --version "^0.1.1"
 k lock
 k audit
 ```
