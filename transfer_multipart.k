@@ -19,13 +19,13 @@ struct PartResult {
     ready_to_complete: bool = false,
 }
 
-fn new_upload(total_parts: i64, min_part_bytes: i64) -> MultipartUpload {
+inline fn new_upload(total_parts: i64, min_part_bytes: i64) -> MultipartUpload {
     var tp = if total_parts < 1 { 1 } else if total_parts > 16 { 16 } else { total_parts };
     var mp = if min_part_bytes < 1 { 1 } else { min_part_bytes };
     return MultipartUpload { total_parts: tp, min_part_bytes: mp, .. };
 }
 
-fn multipart_diagnostic(rc: i64) -> const u8[:] {
+inline fn multipart_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_part_number"; }
     if rc == 2 { return "part_below_minimum_size"; }
@@ -33,7 +33,7 @@ fn multipart_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_multipart_error";
 }
 
-fn upload_part(
+inline fn upload_part(
     st:         MultipartUpload&,
     part_num:   i64,
     part_bytes: i64,
